@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Light Mode — default */
+@theme {
+  /* Core Colors */
+  --color-primary: #13AB67;
+
+  /* Grays */
+  --color-dash-black: #000000;
+  --color-stroke-gray: #DCDCDD;
+  --color-background-gray: #F1F3F4;
+  --color-dash-gray: #DCE3EB;
+
+  /* Typography */
+  --color-typography-primary: #2B2E48;
+  --color-typography-secondary: #777777;
+  --color-typography-red: #D04A4A;
+  --color-typography-green: #189A63;
+  
+  /* Neutral */
+  --color-dash-white: #FFFFFF;
+
+  /* Accents */
+  --color-accent-green: #2BCB83;
+  --color-accent-blue: #4A90E2;
+  --color-accent-yellow: #F7C65F;
+  --color-accent-salmon: #F28C82;
+  --color-accent-gray: #3B4058;
+
+  /* Radius — unchanged */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Shadow */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-popover: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode — via <html data-theme="dark"> */
+[data-theme="dark"] {
+  /* Core */
+  --color-primary: #13AB67;
+
+  /* Grays — based on 1a1e38 & 0c0c1e */
+  --color-stroke-gray: #3A3F55;
+  --color-background-gray: #0C0C1E;          /* Main dark layer */
+  --color-background-unit-1-gray: #1A1E38;   /* Deep layer */
+  --color-background-unit-2-gray: #15172A;   /* Mid layer */
+  --color-dash-gray: #2C3244;
+
+  /* Neutral */
+  --color-dash-white: #FFFFFF;
+
+  /* Typography */
+  --color-typography-primary: #FBFBFB;
+  --color-typography-secondary: #999999;
+  --color-typography-red: #FF6B66;
+  --color-typography-green: #6DE6A4;
+
+  /* Accents */
+  --color-accent-green: #2BCB83;
+  --color-accent-blue: #6AA9FF;
+  --color-accent-yellow: #EBCB70;
+  --color-accent-salmon: #FF9588;
+  --color-accent-gray: #2F354C;
+
+  /* Shadows */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background: var(--color-background-gray);
+  color: var(--color-typography-primary);
+}

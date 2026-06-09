@@ -1,0 +1,46 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-dc33b1b8e23fac187478e2c242a93d3efc06a790",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/DocumentVerification.sol": "project/contracts/DocumentVerification.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/DocumentVerification.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\ncontract DocumentVerification {\n    address public owner;\n\n    struct Document {\n        string cid;\n        address issuer;\n        uint256 timestamp;\n        bool exists;\n    }\n\n    mapping(bytes32 => Document) private documents;\n\n    event DocumentStored(\n        bytes32 indexed hash,\n        string cid,\n        address indexed issuer\n    );\n\n    modifier onlyOwner() {\n        require(\n            msg.sender == owner,\n            \"Hanya pemilik smart contract yang dapat melakukan aksi ini\"\n        );\n        _;\n    }\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function storeDocument(\n        bytes32 _hash,\n        string memory _cid\n    ) public onlyOwner {\n        require(_hash != bytes32(0), \"Hash tidak valid\");\n        require(bytes(_cid).length > 0, \"CID tidak boleh kosong\");\n        require(!documents[_hash].exists, \"Dokumen sudah terdaftar\");\n\n        documents[_hash] = Document({\n            cid: _cid,\n            issuer: msg.sender,\n            timestamp: block.timestamp,\n            exists: true\n        });\n\n        emit DocumentStored(_hash, _cid, msg.sender);\n    }\n\n    function getDocument(bytes32 _hash)\n        public\n        view\n        returns (\n            string memory cid,\n            address issuer,\n            uint256 timestamp\n        )\n    {\n        require(\n            documents[_hash].exists,\n            \"Dokumen tidak ditemukan\"\n        );\n\n        Document memory doc = documents[_hash];\n\n        return (\n            doc.cid,\n            doc.issuer,\n            doc.timestamp\n        );\n    }\n\n    function verifyDocument(\n        bytes32 _hash\n    ) public view returns (bool) {\n        return documents[_hash].exists;\n    }\n}\n"
+      }
+    }
+  }
+}

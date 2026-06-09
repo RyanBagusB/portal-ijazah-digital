@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@artifacts/*": ["./artifacts/*"]
+    }
+  }
+}
